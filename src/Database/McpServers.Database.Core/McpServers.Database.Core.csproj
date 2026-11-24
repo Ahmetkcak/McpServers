@@ -1,0 +1,5 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\McpServers.Common\McpServers.Common.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+  </Folder>
+  <Folder Name="/src/Database/">
+    <Project Path="src/Database/McpServers.Database.Core/McpServers.Database.Core.csproj" />
+    <Project Path="src/Database/McpServers.Database.Server/McpServers.Database.Server.csproj" />
+    <Project Path="src/Database/McpServers.Database.SqlServer/McpServers.Database.SqlServer.csproj" />
+  </Folder>
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/McpServers.Common/McpServers.Common.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/McpServers.Database.Tests/McpServers.Database.Tests.csproj" />
+  </Folder>
+</Solution>
