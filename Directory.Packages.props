@@ -1,14 +1,12 @@
 <Project>
-
   <PropertyGroup>
-	<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
-
   <ItemGroup>
-	<PackageVersion Include="Microsoft.Data.SqlClient" Version="7.1.2" />
-	<PackageVersion Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
-	<PackageVersion Include="ModelContextProtocol" Version="2.4.0" />
-	<PackageVersion Include="MSTest" Version="4.2.3" />
+    <PackageVersion Include="Microsoft.Data.SqlClient" Version="7.1.2" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="11.0.0" />
+    <PackageVersion Include="ModelContextProtocol" Version="2.4.0" />
+    <PackageVersion Include="MSTest" Version="4.2.3" />
+    <PackageVersion Include="Npgsql" Version="11.0.0" />
   </ItemGroup>
-
 </Project>

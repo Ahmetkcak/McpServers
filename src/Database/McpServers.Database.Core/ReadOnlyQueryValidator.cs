@@ -4,14 +4,20 @@ namespace McpServers.Database.Core;
 
 public static partial class ReadOnlyQueryValidator
 {
+    private const int RegexTimeoutMilliseconds = 1000;
+
     [GeneratedRegex(
         @"\b(insert|update|delete|merge|drop|alter|create|truncate|exec|execute|grant|revoke|deny|into|backup|restore|shutdown|dbcc|openrowset|opendatasource|bulk)\b",
-        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant,
+        matchTimeoutMilliseconds: RegexTimeoutMilliseconds)]
     private static partial Regex ForbiddenKeywords();
 
-    public static void EnsureReadOnly(string sql)
+    public static void EnsureReadOnly(string sql) => EnsureReadOnly(sql, []);
+
+    public static void EnsureReadOnly(string sql, IReadOnlyCollection<string> extraForbiddenKeywords)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(sql);
+        ArgumentNullException.ThrowIfNull(extraForbiddenKeywords);
 
         var statement = sql.Trim().TrimEnd(';').TrimEnd();
 
@@ -33,6 +39,16 @@ public static partial class ReadOnlyQueryValidator
         }
 
         var match = ForbiddenKeywords().Match(statement);
+        if (!match.Success && extraForbiddenKeywords.Count > 0)
+        {
+            var pattern = $@"\b({string.Join('|', extraForbiddenKeywords.Select(Regex.Escape))})\b";
+            match = Regex.Match(
+                statement,
+                pattern,
+                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant,
+                TimeSpan.FromMilliseconds(RegexTimeoutMilliseconds));
+        }
+
         if (match.Success)
         {
             throw new ArgumentException(

@@ -36,4 +36,29 @@ public sealed class ReadOnlyQueryValidatorTests
     {
         Assert.ThrowsExactly<ArgumentException>(() => ReadOnlyQueryValidator.EnsureReadOnly(sql));
     }
+
+    [TestMethod]
+    [DataRow("SELECT * FROM public.users LIMIT 10")]
+    [DataRow("SELECT id, name FROM users WHERE created_at > now() - interval '1 day'")]
+    public void EnsureReadOnly_WithPostgreSqlKeywords_AllowsSelectQueries(string sql)
+    {
+        try
+        {
+            ReadOnlyQueryValidator.EnsureReadOnly(sql, ["copy", "call", "set", "do"]);
+        }
+        catch (Exception exception)
+        {
+            Assert.Fail($"Expected the query to be allowed, but validation failed: {exception.Message}");
+        }
+    }
+
+    [TestMethod]
+    [DataRow("SELECT 1 WHERE copy = 1")]
+    [DataRow("SELECT set_config('x', 'y', false) WHERE set = 1")]
+    [DataRow("WITH x AS (SELECT 1) CALL do_something()")]
+    public void EnsureReadOnly_WithPostgreSqlKeywords_RejectsExtraKeywords(string sql)
+    {
+        Assert.ThrowsExactly<ArgumentException>(
+            () => ReadOnlyQueryValidator.EnsureReadOnly(sql, ["copy", "call", "set", "do"]));
+    }
 }

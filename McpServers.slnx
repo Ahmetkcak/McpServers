@@ -4,6 +4,7 @@
   </Folder>
   <Folder Name="/src/Database/">
     <Project Path="src/Database/McpServers.Database.Core/McpServers.Database.Core.csproj" />
+    <Project Path="src/Database/McpServers.Database.PostgreSql/McpServers.Database.PostgreSql.csproj" />
     <Project Path="src/Database/McpServers.Database.Server/McpServers.Database.Server.csproj" />
     <Project Path="src/Database/McpServers.Database.SqlServer/McpServers.Database.SqlServer.csproj" />
   </Folder>

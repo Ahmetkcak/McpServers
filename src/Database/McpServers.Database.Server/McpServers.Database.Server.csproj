@@ -16,6 +16,7 @@
   <ItemGroup>
     <ProjectReference Include="..\McpServers.Database.Core\McpServers.Database.Core.csproj" />
     <ProjectReference Include="..\McpServers.Database.SqlServer\McpServers.Database.SqlServer.csproj" />
+    <ProjectReference Include="..\McpServers.Database.PostgreSql\McpServers.Database.PostgreSql.csproj" />
   </ItemGroup>
 
 </Project>
